@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOCIAL TOOLZ BY TRIXON - Instagram Reels Downloader</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0066ff;
+            --dark-blue: #001a4d;
+            --light-blue: #4d94ff;
+            --neon-blue: #00d4ff;
+            --black: #000000;
+            --dark-gray: #1a1a1a;
+            --white: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #001a4d 0%, #003d99 50%, #0066ff 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            color: var(--white);
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .bg-bubble {
+            position: absolute;
+            bottom: -100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite ease-in;
+        }
+
+        .bg-bubble:nth-child(1) {
+            width: 40px;
+            height: 40px;
+            left: 10%;
+            animation-duration: 12s;
+            animation-delay: 0s;
+        }
+
+        .bg-bubble:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            left: 30%;
+            animation-duration: 18s;
+            animation-delay: 2s;
+        }
+
+        .bg-bubble:nth-child(3) {
+            width: 30px;
+            height: 30px;
+            left: 50%;
+            animation-duration: 10s;
+            animation-delay: 4s;
+        }
+
+        .bg-bubble:nth-child(4) {
+            width: 80px;
+            height: 80px;
+            left: 70%;
+            animation-duration: 20s;
+            animation-delay: 1s;
+        }
+
+        .bg-bubble:nth-child(5) {
+            width: 50px;
+            height: 50px;
+            left: 90%;
+            animation-duration: 15s;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Admin Contact Button */
+        .admin-contact-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--black);
+            color: var(--white);
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            border: 2px solid transparent;
+            animation: slideInRight 0.8s ease;
+        }
+
+        .admin-contact-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            border-color: var(--neon-blue);
+            background: linear-gradient(145deg, #1a1a1a, #000000);
+        }
+
+        .admin-contact-btn i {
+            font-size: 20px;
+            color: #25d366;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Container */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 100px 20px 40px;
+        }
+
+        /* Logo Section */
+        .logo-section {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .logo-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--black);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+            color: var(--neon-blue);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(0, 212, 255, 0.5); }
+            to { box-shadow: 0 0 40px rgba(0, 212, 255, 0.8), 0 0 60px rgba(0, 212, 255, 0.4); }
+        }
+
+        .main-title {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(45deg, #fff, var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .sub-title {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.8);
+            letter-spacing: 8px;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Main Card */
+        .main-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .instagram-icon {
+            font-size: 50px;
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .card-header h2 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .card-header p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
+        /* Input Section */
+        .input-section {
+            margin-bottom: 20px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        #videoUrl {
+            width: 100%;
+            padding: 18px 50px 18px 50px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            color: var(--white);
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        #videoUrl:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+            background: rgba(0, 0, 0, 0.5);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+        }
+
+        #videoUrl:focus + .input-icon {
+            color: var(--neon-blue);
+        }
+
+        .clear-btn {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            font-size: 16px;
+            padding: 5px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .input-wrapper:hover .clear-btn,
+        #videoUrl:not(:placeholder-shown) + .input-icon + .clear-btn {
+            opacity: 1;
+        }
+
+        .clear-btn:hover {
+            color: var(--white);
+            transform: translateY(-50%) rotate(90deg);
+        }
+
+        /* Search Button */
+        .search-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--black);
+            color: var(--white);
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .search-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .search-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .search-btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-loader {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: var(--white);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .search-btn.loading .btn-text,
+        .search-btn.loading .btn-icon {
+            display: none;
+        }
+
+        .search-btn.loading .btn-loader {
+            display: block;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Error Message */
+        .error-message {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            background: rgba(255, 0, 0, 0.1);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            border-radius: 10px;
+            color: #ff6b6b;
+            margin-bottom: 20px;
+            animation: shake 0.5s ease;
+        }
+
+        .error-message.show {
+            display: flex;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* Loading Section */
+        .loading-section {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .loading-section.show {
+            display: flex;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .loader-ring {
+            display: inline-block;
+            position: relative;
+            width: 80px;
+            height: 80px;
+        }
+
+        .loader-ring div {
+            box-sizing: border-box;
+            display: block;
+            position: absolute;
+            width: 64px;
+            height: 64px;
+            margin: 8px;
+            border: 4px solid var(--neon-blue);
+            border-radius: 50%;
+            animation: loader-ring 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+            border-color: var(--neon-blue) transparent transparent transparent;
+        }
+
+        .loader-ring div:nth-child(1) { animation-delay: -0.45s; }
+        .loader-ring div:nth-child(2) { animation-delay: -0.3s; }
+        .loader-ring div:nth-child(3) { animation-delay: -0.15s; }
+
+        @keyframes loader-ring {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            margin-top: 20px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 16px;
+            animation: pulse-text 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse-text {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* Result Section */
+        .result-section {
+            display: none;
+            animation: slideUp 0.5s ease;
+        }
+
+        .result-section.show {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .video-preview {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+        .video-thumbnail {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .video-thumbnail:hover img {
+            transform: scale(1.05);
+        }
+
+        .play-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .play-overlay:hover {
+            background: var(--black);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .play-overlay i {
+            font-size: 30px;
+            color: var(--white);
+            margin-left: 5px;
+        }
+
+        .video-duration {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .video-info {
+            padding: 20px;
+        }
+
+        .video-info h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .video-author {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
+        /* Download Options */
+        .download-options {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            padding: 25px;
+        }
+
+        .download-options h4 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .quality-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .quality-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 15px;
+            color: var(--white);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .quality-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .quality-btn.active {
+            background: rgba(0, 102, 255, 0.2);
+            border-color: var(--primary-blue);
+        }
+
+        .quality-btn i {
+            font-size: 24px;
+            color: var(--neon-blue);
+        }
+
+        .quality-info {
+            text-align: left;
+        }
+
+        .quality-label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .quality-size {
+            display: block;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Download Button */
+        .download-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--black);
+            color: var(--white);
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .download-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 4px;
+            background: var(--neon-blue);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .watermark-note {
+            text-align: center;
+            margin-top: 15px;
+            color: #4ade80;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .watermark-note i {
+            font-size: 16px;
+        }
+
+        /* Features Section */
+        .features-section {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .feature-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--black);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 24px;
+            color: var(--neon-blue);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: rotateY(360deg);
+        }
+
+        .feature-card h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            animation: fadeIn 1s ease 0.9s both;
+        }
+
+        .footer-note {
+            margin-top: 10px;
+        }
+
+        .footer-note i {
+            color: #ff4757;
+            animation: heartbeat 1.5s ease infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--black);
+            color: var(--white);
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 2000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast i {
+            color: #4ade80;
+            font-size: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .admin-contact-btn span {
+                display: none;
+            }
+            
+            .admin-contact-btn {
+                padding: 12px;
+                border-radius: 50%;
+            }
+            
+            .main-title {
+                font-size: 32px;
+            }
+            
+            .sub-title {
+                font-size: 14px;
+                letter-spacing: 4px;
+            }
+            
+            .main-card {
+                padding: 25px;
+            }
+            
+            .quality-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .video-thumbnail {
+                height: 200px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-blue);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-blue);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--light-blue);
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bg-bubble"></div>
+        <div class="bg-bubble"></div>
+        <div class="bg-bubble"></div>
+        <div class="bg-bubble"></div>
+        <div class="bg-bubble"></div>
+    </div>
+
+    <!-- Admin Contact Button (Top Right) -->
+    <a href="https://whatsapp.com/channel/0029VbBaokmLikg80oDgSp26" target="_blank" class="admin-contact-btn">
+        <i class="fab fa-whatsapp"></i>
+        <span>Admin Contact</span>
+    </a>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Logo Section -->
+        <div class="logo-section">
+            <div class="logo-icon">
+                <i class="fas fa-bolt"></i>
+            </div>
+            <h1 class="main-title">SOCIAL TOOLZ</h1>
+            <p class="sub-title">BY TRIXON</p>
+        </div>
+
+        <!-- Main Card -->
+        <div class="main-card">
+            <div class="card-header">
+                <i class="fab fa-instagram instagram-icon"></i>
+                <h2>Instagram Reels Downloader</h2>
+                <p>Download videos without watermark</p>
+            </div>
+
+            <!-- Input Section -->
+            <div class="input-section">
+                <div class="input-wrapper">
+                    <i class="fas fa-link input-icon"></i>
+                    <input type="text" id="videoUrl" placeholder="Paste Instagram Reel Link Here..." autocomplete="off">
+                    <button class="clear-btn" id="clearBtn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <button class="search-btn" id="searchBtn">
+                    <span class="btn-text">SEARCH VIDEO</span>
+                    <i class="fas fa-search btn-icon"></i>
+                    <div class="btn-loader"></div>
+                </button>
+            </div>
+
+            <!-- Error Message -->
+            <div class="error-message" id="errorMessage">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="errorText">Please enter a valid Instagram URL</span>
+            </div>
+
+            <!-- Loading Animation -->
+            <div class="loading-section" id="loadingSection">
+                <div class="loader-ring">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+                <p class="loading-text">Fetching video...</p>
+            </div>
+
+            <!-- Video Result Section -->
+            <div class="result-section" id="resultSection">
+                <div class="video-preview">
+                    <div class="video-thumbnail" id="videoThumbnail">
+                        <img src="" alt="Video Thumbnail" id="thumbnailImg">
+                        <div class="play-overlay">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <div class="video-duration" id="videoDuration">00:00</div>
+                    </div>
+                    
+                    <div class="video-info">
+                        <h3 id="videoTitle">Video Title</h3>
+                        <p class="video-author" id="videoAuthor">
+                            <i class="fas fa-user"></i>
+                            <span>Username</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Download Options -->
+                <div class="download-options">
+                    <h4><i class="fas fa-download"></i> Download Options</h4>
+                    
+                    <div class="quality-options">
+                        <button class="quality-btn active" data-quality="hd">
+                            <i class="fas fa-high-definition"></i>
+                            <div class="quality-info">
+                                <span class="quality-label">HD Quality</span>
+                                <span class="quality-size">1080p</span>
+                            </div>
+                        </button>
+                        
+                        <button class="quality-btn" data-quality="sd">
+                            <i class="fas fa-standard-definition"></i>
+                            <div class="quality-info">
+                                <span class="quality-label">SD Quality</span>
+                                <span class="quality-size">720p</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <button class="download-btn" id="downloadBtn">
+                        <i class="fas fa-cloud-download-alt"></i>
+                        <span>DOWNLOAD NOW</span>
+                        <div class="progress-bar" id="progressBar"></div>
+                    </button>
+
+                    <p class="watermark-note">
+                        <i class="fas fa-check-circle"></i>
+                        Without Watermark
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features-section">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3>Fast Download</h3>
+                <p>Lightning fast processing</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-ban"></i>
+                </div>
+                <h3>No Watermark</h3>
+                <p>Clean videos always</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>100% Safe</h3>
+                <p>Secure & private</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2024 SOCIAL TOOLZ BY TRIXON. All rights reserved.</p>
+            <p class="footer-note">Made with <i class="fas fa-heart"></i> by Trixon</p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Download started!</span>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elements
+            const videoUrl = document.getElementById('videoUrl');
+            const clearBtn = document.getElementById('clearBtn');
+            const searchBtn = document.getElementById('searchBtn');
+            const errorMessage = document.getElementById('errorMessage');
+            const errorText = document.getElementById('errorText');
+            const loadingSection = document.getElementById('loadingSection');
+            const resultSection = document.getElementById('resultSection');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const progressBar = document.getElementById('progressBar');
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            const qualityBtns = document.querySelectorAll('.quality-btn');
+
+            // Clear button functionality
+            clearBtn.addEventListener('click', function() {
+                videoUrl.value = '';
+                videoUrl.focus();
+                hideError();
+                hideResult();
+            });
+
+            // Quality selection
+            qualityBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    qualityBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Search button functionality
+            searchBtn.addEventListener('click', async function() {
+                const url = videoUrl.value.trim();
+                
+                if (!url) {
+                    showError('Please enter an Instagram URL');
+                    return;
+                }
+
+                if (!isValidInstagramUrl(url)) {
+                    showError('Please enter a valid Instagram Reel URL');
+                    return;
+                }
+
+                hideError();
+                showLoading();
+                hideResult();
+
+                // Simulate API call
+                try {
+                    await simulateVideoFetch(url);
+                    showResult();
+                } catch (error) {
+                    showError('Failed to fetch video. Please try again.');
+                } finally {
+                    hideLoading();
+                }
+            });
+
+            // Enter key support
+            videoUrl.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchBtn.click();
+                }
+            });
+
+            // Download button functionality
+            downloadBtn.addEventListener('click', async function() {
+                const activeQuality = document.querySelector('.quality-btn.active').dataset.quality;
+                
+                downloadBtn.disabled = true;
+                downloadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>PREPARING...</span>';
+                
+                // Simulate download preparation
+                let progress = 0;
+                const interval = setInterval(() => {
+                    progress += Math.random() * 15;
+                    if (progress > 100) progress = 100;
+                    progressBar.style.width = progress + '%';
+                    
+                    if (progress === 100) {
+                        clearInterval(interval);
+                        setTimeout(() => {
+                            showToast('Download started! Check your downloads folder.');
+                            resetDownloadBtn();
+                            progressBar.style.width = '0%';
+                        }, 500);
+                    }
+                }, 200);
+            });
+
+            // Helper functions
+            function isValidInstagramUrl(url) {
+                const regex = /(https?:\/\/)?(www\.)?(instagram\.com|instagr\.am)\/(p|reel|reels|tv)\/([A-Za-z0-9-_]+)/;
+                return regex.test(url);
+            }
+
+            function showError(message) {
+                errorText.textContent = message;
+                errorMessage.classList.add('show');
+                setTimeout(() => {
+                    errorMessage.classList.remove('show');
+                }, 5000);
+            }
+
+            function hideError() {
+                errorMessage.classList.remove('show');
+            }
+
+            function showLoading() {
+                searchBtn.classList.add('loading');
+                loadingSection.classList.add('show');
+            }
+
+            function hideLoading() {
+                searchBtn.classList.remove('loading');
+                loadingSection.classList.remove('show');
+            }
+
+            function showResult() {
+                // Mock data - in real implementation, this would come from API
+                document.getElementById('thumbnailImg').src = 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600&h=400&fit=crop';
+                document.getElementById('videoTitle').textContent = 'Amazing Instagram Reel Video';
+                document.getElementById('videoAuthor').innerHTML = '<i class="fas fa-user"></i> <span>@instagram_user</span>';
+                document.getElementById('videoDuration').textContent = '00:30';
+                
+                resultSection.classList.add('show');
+                resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            function hideResult() {
+                resultSection.classList.remove('show');
+            }
+
+            function simulateVideoFetch(url) {
+                return new Promise((resolve) => {
+                    setTimeout(() => {
+                        resolve();
+                    }, 2000);
+                });
+            }
+
+            function resetDownloadBtn() {
+                downloadBtn.disabled = false;
+                downloadBtn.innerHTML = '<i class="fas fa-cloud-download-alt"></i> <span>DOWNLOAD NOW</span>';
+            }
+
+            function showToast(message) {
+                toastMessage.textContent = message;
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            }
+
+            // Add parallax effect to background bubbles
+            document.addEventListener('mousemove', (e) => {
+                const bubbles = document.querySelectorAll('.bg-bubble');
+                const x = e.clientX / window.innerWidth;
+                const y = e.clientY / window.innerHeight;
+                
+                bubbles.forEach((bubble, index) => {
+                    const speed = (index + 1) * 20;
+                    bubble.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+                });
+            });
+
+            // Input animation on focus
+            videoUrl.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+            });
+
+            videoUrl.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
